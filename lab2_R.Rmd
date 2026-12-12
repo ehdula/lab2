@@ -1,0 +1,77 @@
+---
+title: 'Lab 2: Analysis Notebook'
+author: "Ethan Dula"
+date: "2026-12-11"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Research Question
+
+How does average cholesterol differ between male and female participants in the Mayo Clinic PBC dataset?
+
+## Load Dataset
+
+```{r}
+pbc <- read.csv("https://vincentarelbundock.github.io/Rdatasets/csv/survival/pbc.csv")
+```
+
+```{r}
+head(pbc, 5)
+```
+
+## Mean Cholesterol by Sex
+
+```{r}
+library(dplyr)
+
+pbc %>%
+  group_by(sex) %>%
+  summarise(mean_chol = mean(chol, na.rm = TRUE))
+```
+
+## Number of Available Cholesterol Measurements
+
+```{r}
+pbc %>%
+  group_by(sex) %>%
+  summarise(count = sum(!is.na(chol)))
+```
+
+## Mean Cholesterol Visualization
+
+```{r}
+chol_summary <- pbc %>%
+  group_by(sex) %>%
+  summarise(mean_chol = mean(chol, na.rm = TRUE))
+
+barplot(chol_summary$mean_chol,
+        names.arg = chol_summary$sex,
+        main = "Mean Cholesterol by Sex",
+        xlab = "Sex",
+        ylab = "Mean Cholesterol",
+        col = "steelblue")
+```
+
+## AI Assistance
+
+ChatGPT was used to provide general guidance throughout Lab 2, including clarifying assignment requirements, guiding me through the R Markdown setup, troubleshooting errors, and assisting with data analysis and visualization code. It also provided guidance on interpreting results. I ran the code and reviewed the outputs throughout the analysis. 
+
+## Interpretation
+
+The results show that female participants had a slightly higher average cholesterol (370.50) compared to male participants (362.46). There were considerably more available cholesterol measurements for females (249) than males (35). Although a small difference was observed between the two groups, further statistical analysis would be needed to determine whether this difference is statistically significant. 
+
+## Python vs R. Comparison
+
+I found R easier and faster to write in because I am more familiar with the language and have more experience using it than Python. Although Python required fewer lines of code for the grouped analysis and visualization, I felt more comfortable understanding and reviewing the R code. Both implementations produced the same average cholesterol levels and counts for each group. I trust the R implementation more because of my familiarity with the language and its explicit handling of missing cholesterol values, although the matching results increased my confidence in both implementations. 
+
+
+
+
+
+

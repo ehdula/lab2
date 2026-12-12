@@ -1,0 +1,9 @@
+name: notebooks
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - pip
+  - pandas=2.2
+  - matplotlib

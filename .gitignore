@@ -1,0 +1,22 @@
+*.log
+secrets.txt
+
+# Ignore everything unless explicitly allowed
+/*
+
+# Lab 2 submission files
+!/.gitignore
+!/README.md
+!/AI_USAGE.md
+
+# Reproducible environments
+!/environment.yml
+!/renv.lock
+
+# Python notebook and rendered output
+!/lab2_python.ipynb
+!/lab2_python.html
+
+# R notebook and rendered output
+!/lab2_R.Rmd
+!/lab2_R.pdf
